@@ -63,7 +63,7 @@ This is the **core Android accessibility audit guide** covering common issues yo
 
 ## ⚠️ CRITICAL: Avoid Redundant Information in Accessible Labels
 
-> 📖 **See comprehensive pattern guide:** [Avoid Redundant Information](patterns/AVOID_ROLE_IN_LABEL.md)
+> 📖 **See comprehensive pattern guide:** [Avoid Redundant Information](../patterns/AVOID_ROLE_IN_LABEL.md)
 
 **THE MOST COMMON ACCESSIBILITY MISTAKE:** Adding information to contentDescription/semantics that components already announce automatically.
 
@@ -106,7 +106,7 @@ This is the **core Android accessibility audit guide** covering common issues yo
 
 ### 1. Content Descriptions - IMPORTANT: Check Collection Context First
 
-> 📖 **See pattern guide for decorative images:** [Decorative Image Decision Tree](patterns/DECORATIVE_IMAGE_DECISION_TREE.md)
+> 📖 **See pattern guide for decorative images:** [Decorative Image Decision Tree](../patterns/DECORATIVE_IMAGE_DECISION_TREE.md)
 
 **⚠️ CRITICAL:** Before flagging missing contentDescription, determine if the element is part of a collection item (RecyclerView item, LazyColumn card, grid cell).
 
@@ -968,7 +968,7 @@ LaunchedEffect(uploadComplete) {
 
 ### 13. State Descriptions (Compose)
 
-> ⚠️ **CRITICAL:** Most components announce their state AUTOMATICALLY. Only use `stateDescription` for custom value formatting (sliders). See [Avoid Redundant Information](patterns/AVOID_ROLE_IN_LABEL.md).
+> ⚠️ **CRITICAL:** Most components announce their state AUTOMATICALLY. Only use `stateDescription` for custom value formatting (sliders). See [Avoid Redundant Information](../patterns/AVOID_ROLE_IN_LABEL.md).
 
 **Issue:** Toggle or checkbox state not announced
 
@@ -1077,7 +1077,7 @@ Row(
 
 ### 15. Collection Items (RecyclerView, LazyColumn, LazyRow)
 
-> 📖 **See detailed pattern guide:** [Collection Items Pattern](patterns/COLLECTION_ITEMS_PATTERN.md)
+> 📖 **See detailed pattern guide:** [Collection Items Pattern](../patterns/COLLECTION_ITEMS_PATTERN.md)
 >
 > This section provides Android-specific implementation. See the pattern guide for:
 > - Complete explanation and examples
@@ -1169,7 +1169,7 @@ Card(
 
 ### 16. Bottom Navigation Bar Accessibility
 
-> 📖 **See detailed pattern guide:** [Navigation Bar Accessibility](patterns/NAVIGATION_BAR_ACCESSIBILITY.md)
+> 📖 **See detailed pattern guide:** [Navigation Bar Accessibility](../patterns/NAVIGATION_BAR_ACCESSIBILITY.md)
 >
 > This section provides Android-specific implementation. See the pattern guide for:
 > - Complete requirements checklist
@@ -1291,7 +1291,7 @@ fun CustomNavItem(label: String, icon: ImageVector, selected: Boolean, onClick: 
 
 ### 17. Context for Repeated Elements
 
-> 📖 **See detailed pattern guide:** [Repeated Elements Context](patterns/REPEATED_ELEMENTS_CONTEXT.md)
+> 📖 **See detailed pattern guide:** [Repeated Elements Context](../patterns/REPEATED_ELEMENTS_CONTEXT.md)
 >
 > This section provides Android-specific implementation. See the pattern guide for:
 > - Complete explanation with examples

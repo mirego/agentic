@@ -146,8 +146,6 @@ const REQUIRED_GUIDES = [
 ];
 ```
 
-See [GITHUB_APP_INTEGRATION.md](../../GITHUB_APP_INTEGRATION.md) for full integration instructions.
-
 ## Updating Guides
 
 When updating these guides:

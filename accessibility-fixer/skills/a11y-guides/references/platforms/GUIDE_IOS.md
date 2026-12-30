@@ -24,7 +24,7 @@
 
 ### 1. Accessibility Labels - IMPORTANT: Check Collection Context First
 
-> 📖 **See pattern guide for decorative images:** [Decorative Image Decision Tree](patterns/DECORATIVE_IMAGE_DECISION_TREE.md)
+> 📖 **See pattern guide for decorative images:** [Decorative Image Decision Tree](../patterns/DECORATIVE_IMAGE_DECISION_TREE.md)
 
 **⚠️ CRITICAL:** Before flagging missing accessibilityLabel, determine if the element is part of a collection item (UICollectionViewCell, UITableViewCell, LazyVGrid card).
 
@@ -246,7 +246,7 @@ containerView.accessibilityLabel = "Rating: 4.5 stars"
 
 ### 6a. Collection Items (UICollectionView, LazyVGrid, List)
 
-> 📖 **See detailed pattern guide:** [Collection Items Pattern](patterns/COLLECTION_ITEMS_PATTERN.md)
+> 📖 **See detailed pattern guide:** [Collection Items Pattern](../patterns/COLLECTION_ITEMS_PATTERN.md)
 >
 > This section provides iOS-specific implementation. See the pattern guide for:
 > - Complete explanation and examples
@@ -335,7 +335,7 @@ cell.accessibilityCustomActions = [
 
 ### 7. Text Input Labels
 
-> ⚠️ **IMPORTANT:** TextField/SecureField with a placeholder/label parameter does NOT need additional accessibilityLabel. See [Avoid Redundant Information](patterns/AVOID_ROLE_IN_LABEL.md).
+> ⚠️ **IMPORTANT:** TextField/SecureField with a placeholder/label parameter does NOT need additional accessibilityLabel. See [Avoid Redundant Information](../patterns/AVOID_ROLE_IN_LABEL.md).
 
 **Issue:** Placeholder used as only label
 
@@ -498,7 +498,7 @@ Button("Item") {
 
 ### 10. Accessibility Value
 
-> ⚠️ **CRITICAL:** Most components announce their value/state AUTOMATICALLY. Only use `accessibilityValue` for custom value formatting (sliders, pickers). See [Avoid Redundant Information](patterns/AVOID_ROLE_IN_LABEL.md).
+> ⚠️ **CRITICAL:** Most components announce their value/state AUTOMATICALLY. Only use `accessibilityValue` for custom value formatting (sliders, pickers). See [Avoid Redundant Information](../patterns/AVOID_ROLE_IN_LABEL.md).
 
 **Issue:** Adjustable controls without proper value
 
@@ -620,7 +620,7 @@ HStack(spacing: 24) {
 
 ### 12. Tab Bar / Bottom Navigation Accessibility
 
-> 📖 **See detailed pattern guide:** [Navigation Bar Accessibility](patterns/NAVIGATION_BAR_ACCESSIBILITY.md)
+> 📖 **See detailed pattern guide:** [Navigation Bar Accessibility](../patterns/NAVIGATION_BAR_ACCESSIBILITY.md)
 >
 > This section provides iOS-specific implementation. See the pattern guide for:
 > - Complete requirements checklist
@@ -713,7 +713,7 @@ struct CustomTabButton: View {
 
 ### 13. Context for Repeated Elements
 
-> 📖 **See detailed pattern guide:** [Repeated Elements Context](patterns/REPEATED_ELEMENTS_CONTEXT.md)
+> 📖 **See detailed pattern guide:** [Repeated Elements Context](../patterns/REPEATED_ELEMENTS_CONTEXT.md)
 >
 > This section provides iOS-specific implementation. See the pattern guide for:
 > - Complete explanation with examples

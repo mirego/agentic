@@ -810,7 +810,7 @@ override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
 
 **Also See:**
 - [GUIDE_ANDROID_TV.md](GUIDE_ANDROID_TV.md) - Common Android TV & Fire TV patterns
-- [GUIDE_ANDROID.md](../GUIDE_ANDROID.md) - Core Android accessibility patterns
+- [GUIDE_ANDROID.md](GUIDE_ANDROID.md) - Core Android accessibility patterns
 - [ANDROID_ADVANCED.md](ANDROID_ADVANCED.md) - Advanced Android patterns (gestures, media, input)
 
 ---

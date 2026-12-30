@@ -470,10 +470,10 @@ A comprehensive audit should:
 
 ## Related Resources
 
-- [Audit Report Template](../AUDIT_REPORT_TEMPLATE.md)
-- [Testing Checklist](../guides/wcag/TESTING_CHECKLIST.md)
-- [Platform-Specific Guides](../guides/)
-- [Pattern Guides](../guides/patterns/)
+- [Audit Report Template](AUDIT_REPORT_TEMPLATE.md)
+- [Testing Checklist](wcag/TESTING_CHECKLIST.md)
+- [Platform-Specific Guides](platforms/)
+- [Pattern Guides](patterns/)
 
 ---
 

@@ -7,7 +7,7 @@
 
 ## ⚠️ CRITICAL: Avoid Redundant Information in Accessible Labels
 
-> 📖 **See comprehensive pattern guide:** [Avoid Redundant Information](patterns/AVOID_ROLE_IN_LABEL.md)
+> 📖 **See comprehensive pattern guide:** [Avoid Redundant Information](../patterns/AVOID_ROLE_IN_LABEL.md)
 
 **THE MOST COMMON ACCESSIBILITY MISTAKE:** Adding information to aria-label/alt text that elements already announce automatically.
 
