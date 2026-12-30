@@ -33,7 +33,7 @@ Collect in parallel:
 
 If `gh` is unavailable or not authenticated, say so in the dashboard and work from the files and local branches.
 
-For each active initiative, read its status and its spec breakdown table (in French projects, `## Découpage en specs`): spec slugs, priorities, dependencies and statuses `pending`, `spec-created`, `done`. Find its PR on branch `initiative/<slug>`.
+For each active initiative, read its status and its spec breakdown table (`## Découpage en specs` in French projects: headings follow the project language, so accept both): spec slugs, priorities, dependencies and statuses `pending`, `spec-created`, `done`. Find its PR on branch `initiative/<slug>`.
 
 Each spec gets one state, from the first rule that matches:
 

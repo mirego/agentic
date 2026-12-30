@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": "1.2.0",
   "lastUpdated": "2026-10-06",
-  "description": "Index des guides d'accessibilité embarqués dans le skill a11y-guides (package accessibility-fixer). Les chemins sont relatifs à ce manifest — résoudre depuis le dossier contenant ce fichier, pas via le web.",
+  "description": "Index of the accessibility guides bundled in the a11y-guides skill (accessibility-fixer package). Paths are relative to this manifest - resolve them from the folder containing this file, not through the web.",
 
   "core": [
     "COMPREHENSIVE_AUDIT_WORKFLOW.md",

@@ -1,17 +1,17 @@
-# Comment contribuer
+# How to contribute
 
-## Un mot sur le projet
+## A word about the project
 
-Tout d'abord, merci de votre intérêt à contribuer à ce projet!
+First of all, thank you for your interest in contributing to this project!
 
-Agentic est une collection de packages [APM](https://github.com/microsoft/apm) partagés qui standardisent les workflows de développement assistés par IA chez Mirego. Il distribue des skills, commandes et prompts vers Claude Code, OpenCode et GitHub Copilot.
+Agentic is a collection of shared agent skill packages that standardize AI-assisted development workflows at Mirego. It distributes them with the [`skills`](https://github.com/vercel-labs/skills) CLI to Claude Code, OpenCode, GitHub Copilot and other compatible agents.
 
-Bien que nous acceptions les pull requests et suggestions, ce projet reflète une ou plusieurs façons de travailler chez Mirego. Nous avons décidé de le rendre public pour que d'autres puissent bénéficier de notre expérience en matière de workflows de développement augmentés par l'IA — et peut-être baser leurs propres packages dessus!
+While we accept pull requests and suggestions, this project reflects one or more ways of working at Mirego. We decided to make it public so that others can benefit from our experience with AI-augmented development workflows, and maybe base their own packages on it!
 
-## Contribuer
+## Contributing
 
-Nous vous suggérons fortement d'ouvrir une issue avant de commencer à travailler sur du code que vous aimeriez voir dans ce projet. Cela vous évitera, par exemple, d'implémenter une fonctionnalité que nous avons déjà discutée et décidé de ne pas inclure.
+We strongly suggest opening an issue before you start working on code you would like to see in this project. This will save you, for example, from implementing a feature we have already discussed and decided not to include.
 
-Les corrections de bogues et de coquilles sont toujours les bienvenues, bien sûr 🙂
+Bug fixes and typo fixes are always welcome, of course 🙂
 
-Merci! ❤️
+Thank you! ❤️

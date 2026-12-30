@@ -1,224 +1,188 @@
 <div align="center">
   <img src="assets/logo.png" width="600" />
-  <p><br />Packages <a href="https://github.com/microsoft/apm">APM</a> et guides pour standardiser le travail AI chez Mirego. Centralise les skills, commandes et prompts partagés entre projets et les distribue automatiquement vers les agents de développement.</p>
+  <p><br />Shared agent skills to standardize AI-assisted work at Mirego. Distributed with the <a href="https://github.com/vercel-labs/skills"><code>skills</code> CLI</a> to Claude Code, OpenCode, GitHub Copilot and any agent that reads <code>.agents/skills/</code>.</p>
 </div>
 
-| Section                                                    | Description                                                 |
-| ---------------------------------------------------------- | ----------------------------------------------------------- |
-| [🚀 Démarrage rapide](#-démarrage-rapide)                 | Configurer le projet en quelques minutes                    |
-| [📦 Adopter APM](#-adopter-apm-dans-un-projet)            | Guide d'intégration APM dans un projet existant             |
-| [🧩 Concepts clés](#-concepts-clés)                       | Packages, conventions et source de vérité                   |
-| [🏷️ Release](#release)                                    | Publier, mettre à jour et stratégies de pinning             |
+| Section                                       | Description                                        |
+| --------------------------------------------- | -------------------------------------------------- |
+| [🚀 Quick start](#-quick-start)               | Install a bundle in a project                      |
+| [📦 Bundles](#-bundles)                       | Available bundles and their install commands       |
+| [🧩 Key concepts](#-key-concepts)             | Lockfile, updates, local skills, source of truth   |
+| [🔀 Migrating from APM](#-migrating-from-apm) | Moving a project off APM (agentic v1.x)            |
+| [🏷️ Release](#release)                        | Publishing a version and pinning strategies        |
 
-## 🚀 Démarrage rapide
+## 🚀 Quick start
 
-### Prérequis
+### Prerequisites
 
-- [mise](https://mise.jdx.dev/) pour la gestion des versions d'outils
-- [APM](https://github.com/microsoft/apm) — testé sous `0.8.11`, privilégier la dernière version disponible via `latest`
+- Node.js >= 22.20 (for example with [mise](https://mise.jdx.dev/): `node = "24"` in `mise.toml`)
 
 ### Installation
 
+From the root of the consumer project, install a whole bundle pinned to a tag (see [Bundles](#-bundles) for the exact commands):
+
 ```bash
-make setup
+npx skills add mirego/agentic@v2.0.0 \
+  --skill spec-workflow --skill initiative --skill spec --skill impl \
+  -a claude-code -a opencode -a github-copilot
 ```
 
-## 📦 Adopter APM dans un projet
+When at least one agent that reads `.agents/skills/` is selected (OpenCode, GitHub Copilot, universal agents), skills are copied into `.agents/skills/` and symlinked into `.claude/skills/` for Claude Code. With only Claude Code selected, they are real folders in `.claude/skills/` and there is no `.agents/skills/`. Each skill is also a slash command (`/spec`, `/a11y-audit`, etc.) in agents that support it. Commit the generated `skills-lock.json`.
 
-Le [guide d'accompagnement](docs/onboarding.md) est conçu pour être fourni à un agent AI. Il analyse le projet, identifie les skills existants, et propose un plan d'adoption adapté.
+To guide an AI agent through the whole adoption (diagnosis, installation, `AGENTS.md`, migration from APM), give it the [onboarding guide](docs/onboarding.md).
 
-### Utilisation
+## 📦 Bundles
 
-1. Ouvrir son agent AI préféré (Claude Code, Copilot, OpenCode, etc.)
-2. Lui fournir le contenu de [`docs/onboarding.md`](docs/onboarding.md)
-3. L'agent diagnostique le projet et guide l'adoption
+The `skills` CLI has no notion of package: a bundle is installed by repeating `--skill`. The skills of a bundle route to each other (an entry point calls the other skills, which load shared references), so **always install a bundle whole**.
 
-### Ce que le guide couvre
+### `spec-workflow` - Development pipeline
 
-- Installation d'APM via [mise](https://mise.jdx.dev/)
-- Création du manifest `apm.yml` avec sélection des targets
-- Intégration dans le setup existant (`Makefile`, scripts)
-- Migration des skills existants (comparaison, coexistence)
-- Conversion des skills locaux en packages APM locaux (`.apm-local/`)
-- Configuration `.gitignore` et fichiers d'instructions agent
+A structured pipeline from a product vision to a shipped implementation, where every step produces a versioned document reviewed through a PR.
 
-## 🧩 Concepts clés
-
-### Packages APM externes
-
-Skills, commandes et prompts partagés entre projets, hébergés sur un repo git et référencés par version. Ce repo (`agentic`) est le point de distribution des packages partagés Mirego.
-
-#### `spec-workflow` — Pipeline de développement
-
-Pipeline structuré pour passer d'une vision produit à une implémentation livrée.
-
-| Commande | Description |
-|----------|-------------|
-| `/spec-workflow` | Dashboard du pipeline : état, prochaine action, routage intelligent |
-| `/initiative` | Créer une initiative produit (vision, personas, user stories, découpage en specs) |
-| `/spec` | Planifier un changement et produire une spec reviewable (discussion → spec → PR) |
-| `/impl` | Implémenter une spec, la reprendre ou traiter les commentaires de review |
+| Command | Description |
+|---------|-------------|
+| `/spec-workflow` | Pipeline dashboard: status, next action, routing |
+| `/initiative` | Create a product initiative (vision, personas, user stories, breakdown into specs) |
+| `/spec` | Plan a change and write a reviewable spec (discussion → spec → PR) |
+| `/impl` | Implement a spec, resume it or address review comments |
 
 ```
-/spec-workflow  ←  porte d'entrée : dashboard + routage
+/spec-workflow  ←  entry point: dashboard + routing
        │
        ▼
-/initiative "vision"  →  PR d'initiative  →  review/merge
+/initiative "vision"  →  initiative PR  →  review/merge
                               │
                               ├── /spec (spec 1)
                               ├── /spec (spec 2)
                               └── /spec (spec 3)
                                       │
-                                      └── /impl <slug>  →  PR d'impl (draft)
+                                      └── /impl <slug>  →  impl PR (draft)
 ```
 
-`/spec-workflow` est la porte d'entrée du pipeline : `status` pour voir l'état, `next` pour la prochaine action suggérée, `start <desc>` pour router vers le bon skill selon le scope.
+For technical (RFC) or small (Lightweight) changes, the pipeline can start directly at `/spec`, which also offers a **fast-track** mode that continues with `/impl` in a single combined PR. See the [package README](spec-workflow/README.md) for prerequisites, templates and full documentation.
 
-Pour les changements techniques (RFC) ou petits changements (Libre), le pipeline peut démarrer directement à `/spec` sans initiative. `/spec` propose aussi un mode **fast-track** qui enchaîne directement avec `/impl` sur une seule PR combinée, selon la politique de review du projet.
-
-Voir le [README du package](spec-workflow/README.md) pour les prérequis, les templates et la documentation complète.
-
-```yaml
-# apm.yml
-dependencies:
-  apm:
-    - mirego/agentic/spec-workflow#v1.0.0
+```bash
+npx skills add mirego/agentic@v2.0.0 \
+  --skill spec-workflow --skill initiative --skill spec --skill impl \
+  -a claude-code -a opencode -a github-copilot
 ```
 
-#### `accessibility-fixer` — Audits d'accessibilité
+### `accessibility-fixer` - Accessibility audits
 
-Audits et correctifs d'accessibilité WCAG 2.2 AA dans le projet consommateur, avec bibliothèque de guides embarquée par plateforme (Web, Android, iOS, React Native, Flutter, TV).
+WCAG 2.2 AA audits and fixes in the consumer project, with an embedded guide library per platform (Web, Android, iOS, React Native, Flutter, TV).
 
-| Commande | Description |
-|----------|-------------|
-| `/a11y-audit` | Audit d'accessibilité d'une plateforme/feature : workflow 4 phases, rapport dans `accessibility-audit/reports/` |
-| `/a11y-fix` | Appliquer les correctifs d'un rapport : sélection par sévérité, fixes vérifiés un par un |
-| `/a11y-review` | Review accessibilité d'une PR : commentaires inline, détection de doublons, mode CI |
-
-```
-/a11y-audit  →  rapport  →  /a11y-fix  →  correctifs  →  /a11y-review  →  garde-fou PR
-```
-
-Les guides WCAG 2.2 (36 documents par plateforme, patterns et critères) sont embarqués dans le package — aucun clone ni téléchargement requis. Voir le [README du package](accessibility-fixer/README.md).
-
-```yaml
-# apm.yml
-dependencies:
-  apm:
-    - mirego/agentic/accessibility-fixer#v1.3.0
-```
-
-#### `testmo` — Tests automatisés et plans de test manuels dans Testmo
-
-Publie les résultats des tests automatisés dans [Testmo](https://www.testmo.com) à chaque exécution CI, et tient le plan de test manuel à jour avec la codebase. Web ou mobile, toute stack.
-
-| Commande | Description |
-|----------|-------------|
-| `/testmo-setup` | Intégrer un projet : reporters JUnit, publication CI, `.testmo.json`, journal. `--dry-run` sans écriture |
-| `/testmo-plan` | Générer ou réconcilier le plan de test manuel (produit, PR, branche, ticket, spec), avec approbation avant écriture et trace sur chaque cas |
+| Command | Description |
+|---------|-------------|
+| `/a11y-audit` | Accessibility audit of a platform or feature: 4-phase workflow, report in `accessibility-audit/reports/` |
+| `/a11y-fix` | Apply the fixes of a report: selection by severity, fixes verified one by one |
+| `/a11y-review` | Accessibility review of a PR: inline comments, duplicate detection, CI mode |
 
 ```
-/testmo-setup  →  CI publie chaque run  →  /testmo-plan product  →  /testmo-plan pr:<n> à chaque changement
+/a11y-audit  →  report  →  /a11y-fix  →  fixes  →  /a11y-review  →  PR guardrail
 ```
 
-La brique CI s'utilise aussi seule : `uses: mirego/agentic/testmo/ci@v1.4.0` sur GitHub Actions, ou `publish.sh` pour toute autre CI. Voir le [README du package](testmo/README.md).
+The WCAG 2.2 guides (36 documents per platform, patterns and criteria) ship in the `a11y-guides` skill, no clone or download needed. See the [package README](accessibility-fixer/README.md).
 
-```yaml
-# apm.yml
-dependencies:
-  apm:
-    - mirego/agentic/testmo#v1.4.0
+```bash
+npx skills add mirego/agentic@v2.0.0 \
+  --skill a11y-audit --skill a11y-fix --skill a11y-review --skill a11y-guides \
+  -a claude-code -a opencode -a github-copilot
 ```
 
-### Packages APM locaux
+## 🧩 Key concepts
 
-Skills propres à un projet, structurés comme mini-packages APM :
+### Source of truth
 
-```
-.apm-local/mon-skill/
-├── apm.yml
-└── .apm/prompts/
-    └── mon-skill.prompt.md
-```
+`skills-lock.json` is the source of truth, like `package-lock.json`: for each skill it records the source, the ref (tag), the exact commit and a hash of its content. **Commit it.** We also recommend committing the installed skill folders (`.agents/skills/` and/or `.claude/skills/`, depending on the selected agents) so skills are available right after a clone, including for cloud agents and CI; the [onboarding guide](docs/onboarding.md) describes the alternative (restore them with `npx skills install`).
 
-Référencés par path relatif :
+### Restore, check and update
 
-```yaml
-dependencies:
-  apm:
-    - ./.apm-local/mon-skill
-```
+| Command | Purpose |
+|---------|---------|
+| `npx skills install` | Restore the skills listed in `skills-lock.json` (after a clone, or in a setup script) |
+| `npx skills check` | Report skills modified locally or changed upstream, without installing |
+| `npx skills update` | Update skills that track a moving ref |
+| `npx skills add mirego/agentic@<tag> --skill ...` | Move a bundle to another version (the lockfile entries are replaced) |
 
-APM distribue automatiquement les skills (externes et locaux) vers tous les targets configurés — jamais de copie manuelle.
+A tag never moves, so `check` and `update` do not jump to a newer release: upgrading is an explicit `add` with the new tag. Do not edit shared skills in `.agents/skills/`: `check` reports the change and the next update overwrites it.
 
-### Source de vérité
+### Project-local skills
 
-`apm.yml` + `apm.lock.yaml` sont la source de vérité (comme `package.json` + `package-lock.json`). Les fichiers générés dans `.claude/commands/`, `.opencode/commands/` et `.github/prompts/` sont gitignorés et régénérés par `apm install`.
+Skills specific to a project are written directly in `.agents/skills/<name>/SKILL.md`, with `name` (= folder name) and `description` in the frontmatter. For Claude Code when `.agents/skills/` is used, add a symlink `ln -s ../../.agents/skills/<name> .claude/skills/<name>` and commit it (with only Claude Code, write the skill directly in `.claude/skills/<name>/`). They are not added to `skills-lock.json`, which is reserved for shared skills.
 
-### Conventions de frontmatter
+### Telemetry
 
-Chaque fichier `.prompt.md` doit inclure un frontmatter YAML. Les champs suivants sont supportés cross-vendor (Claude Code, OpenCode, GitHub Copilot) :
+The `skills` CLI sends anonymous usage telemetry. Disable it with `DISABLE_TELEMETRY=1` (or `DO_NOT_TRACK=1`), for example in your shell profile or CI environment. Note that this also skips the [skills.sh](https://skills.sh) security audit that `npx skills update` runs before reinstalling skills from public GitHub repos.
+
+### Frontmatter conventions
+
+Everything in this repo is a skill (`<bundle>/skills/<name>/SKILL.md`); the CLI does not handle `.prompt.md` commands. Supported fields:
 
 ```yaml
 ---
-description: Ce que le prompt fait et quand l'utiliser    # recommandé
-argument-hint: [paramètres attendus]                      # optionnel
-model: opus                                               # optionnel — pour les skills complexes
-allowed-tools: Read, Glob, Grep, Bash, Write, Edit        # optionnel
+name: my-skill                                       # required - kebab-case, same as the folder
+description: Does X from Y. Use when Z.              # required - used for automatic invocation
+argument-hint: "[expected arguments]"                # optional
+disable-model-invocation: true                       # optional - for skills with side effects
+allowed-tools: Read, Glob, Grep, Bash, Write, Edit   # optional
 ---
 ```
 
-`description` est le minimum — c'est ce que les agents utilisent pour décider quand invoquer automatiquement un skill.
+The CLI skips a `SKILL.md` without `name`. Contribution conventions are in [AGENTS.md](AGENTS.md).
+
+## 🔀 Migrating from APM
+
+Up to v1.4, agentic was distributed with [APM](https://github.com/microsoft/apm). Starting with v2.0.0, it is distributed with the `skills` CLI, and the `accessibility-fixer` prompts became skills. In a consumer project:
+
+1. Remove `apm.yml`, `apm.lock.yaml`, `apm_modules/` and the APM entry in `mise.toml`, and `apm install` from the Makefile or setup scripts
+2. Convert `.apm-local/` packages into local skills in `.agents/skills/<name>/SKILL.md`, then remove `.apm-local/`
+3. Delete the generated `.claude/commands/`, `.opencode/commands/` and `.github/prompts/` outputs and their `.gitignore` lines
+4. Install the bundles with `npx skills add` and commit `skills-lock.json`
+
+The [onboarding guide](docs/onboarding.md#migration-from-apm) details each step and can be handed to an agent.
 
 ## Release
 
-APM résout les versions via les refs git. Un tag sur ce repo s'applique à **tous les packages** simultanément.
+A tag on this repo applies to **all bundles** at once: `mirego/agentic@v2.0.0` installs version 2.0.0 of every bundle, changed or not. The tag is the only version: there is no version field to bump in the repo. A change that breaks consumers (renamed or removed skill, layout, installation method) goes to the next major version.
 
-### Publier une nouvelle version
+### Publishing a new version
 
-La version des packages suit le tag du repo : `mirego/agentic/<package>#v1.1.0` installe la version `1.1.0` de chaque package, qu'il ait changé ou non.
-
-1. Merger la PR avec les changements
-2. Dans une PR de release :
-   - Passer le champ `version` de tous les `apm.yml` (racine et packages) à la nouvelle version
-   - Dater l'entrée de chaque `CHANGELOG.md` (« Aucun changement » pour un package inchangé)
-3. Tagger et pousser :
+1. Merge the PR with the changes
+2. In a release PR, date the entry of each package `CHANGELOG.md` with the new version ("No changes" for an unchanged package)
+3. Check that the skills are discovered from the repo root:
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   npx skills add ./ --list
    ```
-4. Créer la release GitHub avec les notes tirées des CHANGELOGs :
+4. Tag and push:
    ```bash
-   gh release create v1.1.0 --title "v1.1.0" --notes-file notes.md
+   git tag v2.0.0
+   git push origin v2.0.0
    ```
-
-### Mettre à jour dans un projet consommateur
-
-1. Modifier la version dans `apm.yml` :
-   ```yaml
-   - mirego/agentic/spec-workflow#v1.1.0
-   ```
-2. Réinstaller :
+5. Create the GitHub release with notes taken from the CHANGELOGs:
    ```bash
-   apm install
+   gh release create v2.0.0 --title "v2.0.0" --notes-file notes.md
    ```
-3. Commiter le `apm.lock.yaml` mis à jour
 
-### Stratégies de pinning
+### Updating a consumer project
 
-| Stratégie | Syntaxe | Usage |
-|-----------|---------|-------|
-| Tag | `#v1.0.0` | Production — référence immutable |
-| Branche | `#main` | Développement — suit les derniers changements |
-| Commit SHA | `#abc123d` | Reproductibilité maximale |
-| Sans ref | (rien) | Résout la branche par défaut au moment de l'install |
+1. Re-run the bundle's full `npx skills add` command from this README with the new tag (`mirego/agentic@v2.1.0`): a bundle can gain skills between versions. If the CHANGELOG says a skill was removed, uninstall it with `npx skills remove <name>`
+2. Review the diff of the installed skills and commit the updated `skills-lock.json` (and the installed skill folders if they are committed)
 
-## Licence
+### Pinning strategies
 
-Agentic est © 2026-present [Mirego](https://www.mirego.com) et peut être distribué librement sous la licence [New BSD](http://opensource.org/licenses/BSD-3-Clause). Voir le fichier [`LICENSE.md`](https://github.com/mirego/agentic/blob/main/LICENSE.md).
+| Strategy | Syntax | Use |
+|----------|--------|-----|
+| Tag | `mirego/agentic@v2.0.0` | Production - immutable reference |
+| Branch | `mirego/agentic@main` | Development - follows the latest changes |
+| Commit SHA | `mirego/agentic@<full 40-character SHA>` | Maximum reproducibility. Use the full SHA: a short SHA silently installs the default branch instead |
+| No ref | `mirego/agentic` | Resolves the default branch at install time |
 
-## À propos de Mirego
+## License
 
-[Mirego](https://www.mirego.com) est une équipe de gens passionnés qui croit que le travail est un lieu où l'on peut innover et s'amuser. Nous sommes une équipe de [gens talentueux](https://www.mirego.com/fr/culture) qui imaginent et construisent de belles applications Web et mobiles. Nous nous réunissons pour partager des idées et [changer le monde](http://www.mirego.org).
+Agentic is © 2026-present [Mirego](https://www.mirego.com) and may be freely distributed under the [New BSD license](http://opensource.org/licenses/BSD-3-Clause). See the [`LICENSE.md`](https://github.com/mirego/agentic/blob/main/LICENSE.md) file.
 
-Nous aimons aussi les [logiciels libres](https://open.mirego.com) et nous essayons de redonner à la communauté autant que nous le pouvons.
+## About Mirego
+
+[Mirego](https://www.mirego.com) is a team of passionate people who believe that work is a place where you can innovate and have fun. We're a team of [talented people](https://www.mirego.com/en/culture) who imagine and build beautiful Web and mobile applications. We come together to share ideas and [change the world](http://www.mirego.org).
+
+We also [love open-source software](https://open.mirego.com) and we try to give back to the community as much as we can.

@@ -49,7 +49,7 @@ Show the full document and ask with `AskUserQuestion` whether to approve it or w
 
 ## 5. Backlog (only if `BACKLOG.md` exists)
 
-Add one section for the initiative, before `## Non catégorisé` (or before `## Done` if that section does not exist):
+Add one section for the initiative, before `## Non catégorisé` (the heading used in French projects; the BACKLOG headings follow the project language) or before `## Done` if that section does not exist:
 
 ```markdown
 ## <Initiative title>

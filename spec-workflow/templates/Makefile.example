@@ -1,5 +1,5 @@
-# Targets minimales requises par le spec-workflow.
-# Intégrer ces targets dans le Makefile du projet.
+# Minimal targets required by spec-workflow.
+# Add these targets to the project's Makefile.
 
 .PHONY: doctor check
 

@@ -1,34 +1,34 @@
-# Code de conduite
+# Code of Conduct
 
-Contact : info@mirego.com
+Contact: info@mirego.com
 
-## Pourquoi un code de conduite?
+## Why a code of conduct?
 
-En tant que contributeurs et mainteneurs de ce projet, nous nous engageons à offrir un environnement accueillant, sécuritaire et bienveillant pour tous, sans égard à l'âge, au handicap, au genre, à la nationalité, à la race, à la religion, à l'orientation sexuelle ou à toute autre caractéristique personnelle.
+As contributors and maintainers of this project, we commit to providing a welcoming, safe and caring environment for everyone, regardless of age, disability, gender, nationality, race, religion, sexual orientation or any other personal characteristic.
 
-L'objectif de ce code de conduite est d'établir un standard de comportement afin que des personnes aux valeurs sociales et styles de communication variés puissent échanger au sujet du projet de manière efficace, productive et respectueuse, même en cas de désaccord. Ce code de conduite fournit également un mécanisme de résolution des conflits au sein de la communauté.
+The goal of this code of conduct is to set a standard of behavior so that people with varied social values and communication styles can discuss the project effectively, productively and respectfully, even when they disagree. This code of conduct also provides a mechanism for resolving conflicts within the community.
 
-## Nos valeurs
+## Our values
 
-Voici les valeurs auxquelles les contributeurs devraient aspirer :
+These are the values contributors should strive for:
 
-- Être accueillant et amical
-- Être patient
-  - Se rappeler que les gens ont des styles de communication variés et que tout le monde ne s'exprime pas nécessairement dans sa langue maternelle. (Le sens et le ton peuvent se perdre dans la traduction.)
-- Être attentionné
-  - Communiquer de manière productive demande un effort. Réfléchissez à la façon dont vos mots seront interprétés.
-  - Rappelez-vous que parfois, il est préférable de s'abstenir de commenter.
-- Être respectueux
-  - En particulier, respectez les différences d'opinion. Il est important de résoudre les désaccords et les points de vue divergents de manière constructive.
-- Éviter les comportements destructeurs
-  - Dérapage : restez sur le sujet; si vous voulez parler d'autre chose, lancez une nouvelle conversation.
-  - Critique non constructive : ne vous contentez pas de déplorer l'état actuel des choses; proposez (ou au moins sollicitez) des suggestions d'amélioration.
-  - Commentaires sarcastiques, improductifs et hargneux.
+- Be welcoming and friendly
+- Be patient
+  - Remember that people have varied communication styles and that not everyone is necessarily communicating in their native language. (Meaning and tone can get lost in translation.)
+- Be thoughtful
+  - Communicating productively takes effort. Think about how your words will be interpreted.
+  - Remember that sometimes it is best to refrain from commenting.
+- Be respectful
+  - In particular, respect differences of opinion. It is important to resolve disagreements and differing points of view constructively.
+- Avoid destructive behavior
+  - Derailing: stay on topic; if you want to talk about something else, start a new conversation.
+  - Unconstructive criticism: do not merely lament the current state of things; propose (or at least solicit) suggestions for improvement.
+  - Snarky, unproductive and spiteful comments.
 
-Les actions suivantes sont explicitement interdites :
+The following actions are explicitly prohibited:
 
-- Remarques insultantes, dégradantes, haineuses ou menaçantes.
-- Discrimination fondée sur l'âge, le handicap, le genre, la nationalité, la race, la religion, l'orientation sexuelle ou toute autre caractéristique personnelle.
-- Intimidation ou harcèlement systématique.
-- Avances sexuelles non désirées.
-- Incitation à l'un de ces comportements.
+- Insulting, demeaning, hateful or threatening remarks.
+- Discrimination based on age, disability, gender, nationality, race, religion, sexual orientation or any other personal characteristic.
+- Systematic intimidation or harassment.
+- Unwelcome sexual advances.
+- Encouraging any of these behaviors.
