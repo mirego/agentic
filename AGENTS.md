@@ -80,7 +80,7 @@ Shared skills must be independent of the consumer project's tech stack:
 
 ### Versioning
 
-- The CLI resolves versions through **git refs**: tag, branch or full SHA, appended to the source with `@` (`mirego/agentic@v2.0.0`). There is no `version` field to maintain in the repo
+- The CLI resolves versions through **git refs**: a tag or a full 40-character SHA, appended to the source with `@` (`mirego/agentic@v2.0.0`). `@<branch>` silently installs the default branch when the branch is not the default one: to test a branch, use a tree URL (`https://github.com/mirego/agentic/tree/<branch>`). There is no `version` field to maintain in the repo
 - Tags are at the **repo** level: `v2.0.0` applies to all packages of the monorepo at once
 - Consumers pin on a tag: `npx skills add mirego/agentic@v2.0.0 --skill <name> ...`
 - No semver ranges (`^1.0.0`) - only exact refs. A change that is incompatible for consumers (skill renamed or removed, layout, install mode) bumps the major version
@@ -91,6 +91,6 @@ Shared skills must be independent of the consumer project's tech stack:
 ### Contribution workflow
 
 1. Create a branch (`add/`, `fix/`, `update/`)
-2. Change the skills, update the CHANGELOG of the affected package and check discovery with `npx skills add ./ --list`
+2. Change the skills, update the CHANGELOG of the affected package and check discovery with `npx skills add ./ --list` (to try the pushed branch in a scratch project: `npx skills add https://github.com/mirego/agentic/tree/<branch> --list`)
 3. Open a PR
 4. After merge, follow the release flow if it is a distributed change

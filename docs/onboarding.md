@@ -82,8 +82,8 @@ Add to the project's `AGENTS.md` (and make sure `CLAUDE.md` is a committed symli
 - Generated content (PRs, commits, messages): English
 
 ## Agent skills
-- Shared skills installed with `npx skills` from `mirego/agentic`, pinned in `skills-lock.json`: do not modify them in `.agents/skills/`, change version with `npx skills add mirego/agentic@<tag> --skill ...`, restore with `npx skills install`.
-- Project-specific skills: `.agents/skills/<name>/SKILL.md` (`name`, `description`), `.claude/skills/<name>` link to `../../.agents/skills/<name>` for Claude Code. No files in `.claude/commands/`, `.opencode/commands/` or `.github/prompts/`.
+- Shared skills installed with `npx skills` from `mirego/agentic`, pinned in `skills-lock.json`: do not modify them in `.agents/skills/` or `.claude/skills/`, change version with `npx skills add mirego/agentic@<tag> --skill ...`, restore with `npx skills install`.
+- Project-specific skills: `.agents/skills/<name>/SKILL.md` (`name`, `description`), `.claude/skills/<name>` link to `../../.agents/skills/<name>` for Claude Code (or directly in `.claude/skills/<name>/` with Claude Code alone). No files in `.claude/commands/`, `.opencode/commands/` or `.github/prompts/`.
 ```
 
 The "Language" section is read by the shared skills to choose the language of the generated content (they accept the heading `Language` or `Langue`): adapt the value to the project.
@@ -115,6 +115,6 @@ Include it in the plan when the diagnosis finds APM. `agentic` versions up to v1
 
 - Diagnose and present the plan before any change.
 - Pin shared skills on a tag and commit `skills-lock.json`.
-- Do not modify a shared skill in `.agents/skills/`: `npx skills check` would report it and the next update would overwrite it. To adapt it, make it a local skill under another name.
+- Do not modify a shared skill in `.agents/skills/` or `.claude/skills/`: `npx skills check` would report it and the next update would overwrite it. To adapt it, make it a local skill under another name.
 - Preserve any setup logic that is not agent-related.
 - All generated content (commits, PRs, messages) follows the "Language" section of `AGENTS.md`, otherwise the user's language.

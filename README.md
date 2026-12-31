@@ -104,7 +104,7 @@ npx skills add mirego/agentic@v2.0.0 \
 | `npx skills update` | Update skills that track a moving ref |
 | `npx skills add mirego/agentic@<tag> --skill ...` | Move a bundle to another version (the lockfile entries are replaced) |
 
-A tag never moves, so `check` and `update` do not jump to a newer release: upgrading is an explicit `add` with the new tag. Do not edit shared skills in `.agents/skills/`: `check` reports the change and the next update overwrites it.
+A tag never moves, so `check` and `update` do not jump to a newer release: upgrading is an explicit `add` with the new tag. Do not edit shared skills in `.agents/skills/` or `.claude/skills/`: `check` reports the change and the next update overwrites it.
 
 ### Project-local skills
 
@@ -172,10 +172,22 @@ A tag on this repo applies to **all bundles** at once: `mirego/agentic@v2.0.0` i
 
 | Strategy | Syntax | Use |
 |----------|--------|-----|
-| Tag | `mirego/agentic@v2.0.0` | Production - immutable reference |
-| Branch | `mirego/agentic@main` | Development - follows the latest changes |
-| Commit SHA | `mirego/agentic@<full 40-character SHA>` | Maximum reproducibility. Use the full SHA: a short SHA silently installs the default branch instead |
-| No ref | `mirego/agentic` | Resolves the default branch at install time |
+| Tag | `mirego/agentic@v2.0.0` | Recommended - immutable reference |
+| Full commit SHA | `mirego/agentic@<40-character SHA>` | Maximum reproducibility. A short SHA silently installs the default branch instead |
+| Branch (tree URL) | `https://github.com/mirego/agentic/tree/<branch>` | Testing a branch before it is merged - moving ref |
+| No ref / `@main` | `mirego/agentic` | Default branch at install time. `@main` only works because `main` is the default branch, so it is equivalent to no ref |
+
+`@<branch>` only pins when the branch is the default one: with any other branch name, the CLI silently installs the default branch. Use the tree URL instead.
+
+### Test a branch before merging
+
+List what a branch distributes, then install it in a scratch project before merging:
+
+```bash
+npx skills add https://github.com/mirego/agentic/tree/<branch> --list
+# then, in a scratch project:
+npx skills add https://github.com/mirego/agentic/tree/<branch> --skill <name> -a claude-code
+```
 
 ## License
 
