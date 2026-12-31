@@ -93,7 +93,7 @@ npx skills add mirego/agentic@v2.0.0 \
 
 ### Source of truth
 
-`skills-lock.json` is the source of truth, like `package-lock.json`: for each skill it records the source, the ref (tag), the exact commit and a hash of its content. **Commit it.** We also recommend committing the installed skill folders (`.agents/skills/` and/or `.claude/skills/`, depending on the selected agents) so skills are available right after a clone, including for cloud agents and CI; the [onboarding guide](docs/onboarding.md) describes the alternative (restore them with `npx skills install`).
+`skills-lock.json` is the source of truth, like `package-lock.json`: for each skill it records the source, the ref (a tag, or a branch for tree URLs), the exact commit and a hash of its content. **Commit it.** We also recommend committing the installed skill folders (`.agents/skills/` and/or `.claude/skills/`, depending on the selected agents) so skills are available right after a clone, including for cloud agents and CI; the [onboarding guide](docs/onboarding.md) describes the alternative (restore them with `npx skills install`).
 
 ### Restore, check and update
 
@@ -177,14 +177,14 @@ A tag on this repo applies to **all bundles** at once: `mirego/agentic@v2.0.0` i
 | Branch (tree URL) | `https://github.com/mirego/agentic/tree/<branch>` | Testing a branch before it is merged - moving ref |
 | No ref / `@main` | `mirego/agentic` | Default branch at install time. `@main` only works because `main` is the default branch, so it is equivalent to no ref |
 
-`@<branch>` only pins when the branch is the default one: with any other branch name, the CLI silently installs the default branch. Use the tree URL instead.
+`@<branch>` only resolves the named branch when it is the default branch: with any other branch name, the CLI silently installs the default branch. Use the tree URL instead, and write each slash of the branch name as `%2F` (the CLI reads only the first segment after `/tree/` as the ref): `https://github.com/mirego/agentic/tree/fix%2Fmy-change` for the branch `fix/my-change`.
 
 ### Test a branch before merging
 
 List what a branch distributes, then install it in a scratch project before merging:
 
 ```bash
-npx skills add https://github.com/mirego/agentic/tree/<branch> --list
+npx skills add https://github.com/mirego/agentic/tree/<branch> --list   # slashes in <branch> as %2F, e.g. tree/fix%2Fmy-change
 # then, in a scratch project:
 npx skills add https://github.com/mirego/agentic/tree/<branch> --skill <name> -a claude-code
 ```
