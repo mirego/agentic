@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# scripts/check.sh — Vérifications de qualité du code
-# Même format structuré que doctor.sh — absorbe la sortie verbeuse
-# des commandes et ne produit qu'un résumé compact.
+# scripts/check.sh - Code quality checks
+# Same structured format as doctor.sh - absorbs the verbose output
+# of the commands and only produces a compact summary.
 
 if [ -f .env ]; then
   set -a
@@ -30,42 +30,42 @@ print_check() {
   printf "       fix: %s\n\n" "$fix"
 }
 
-# ─── Ajouter les checks spécifiques au projet ici ──
+# ─── Add project-specific checks here ──
 
-# Exemples à adapter selon la stack :
+# Examples to adapt to the stack:
 #
-# Elixir/Phoenix :
+# Elixir/Phoenix:
 # check_format() {
-#   local context="Formatage du code Elixir"
+#   local context="Elixir code formatting"
 #   local fix="mix format"
 #   if mix format --check-formatted &>/dev/null 2>&1; then
-#     print_check "OK" "format" "Code formaté" "$context" "$fix"
+#     print_check "OK" "format" "Code formatted" "$context" "$fix"
 #   else
-#     print_check "FAIL" "format" "Code non formaté" "$context" "$fix"
+#     print_check "FAIL" "format" "Code not formatted" "$context" "$fix"
 #   fi
 # }
 #
 # check_compile() {
-#   local context="Compilation sans warnings"
+#   local context="Compilation without warnings"
 #   local fix="mix compile --warnings-as-errors"
 #   if mix compile --warnings-as-errors &>/dev/null 2>&1; then
-#     print_check "OK" "compile" "Compilation propre" "$context" "$fix"
+#     print_check "OK" "compile" "Clean compilation" "$context" "$fix"
 #   else
-#     print_check "FAIL" "compile" "Erreurs de compilation" "$context" "$fix"
+#     print_check "FAIL" "compile" "Compilation errors" "$context" "$fix"
 #   fi
 # }
 #
 # check_test() {
-#   local context="Suite de tests"
+#   local context="Test suite"
 #   local fix="mix test"
 #   if mix test &>/dev/null 2>&1; then
-#     print_check "OK" "test" "Tests passent" "$context" "$fix"
+#     print_check "OK" "test" "Tests pass" "$context" "$fix"
 #   else
-#     print_check "FAIL" "test" "Tests en échec" "$context" "$fix"
+#     print_check "FAIL" "test" "Tests failing" "$context" "$fix"
 #   fi
 # }
 #
-# Node.js/TypeScript :
+# Node.js/TypeScript:
 # check_format()  → npm run format -- --check
 # check_compile() → npm run build
 # check_test()    → npm test
@@ -77,7 +77,7 @@ echo "Quality checks"
 echo "══════════════════════════════════════════════"
 echo ""
 
-# Appeler les checks ici :
+# Call the checks here:
 # check_format
 # check_compile
 # check_test

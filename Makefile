@@ -5,8 +5,8 @@ help:
 	@echo "  agentic"
 	@echo "════════════════════════════════════════════════════════"
 	@echo ""
-	@echo "Installation :"
-	@echo "  make setup           Configuration initiale du projet"
+	@echo "Setup:"
+	@echo "  make setup           Initial project setup"
 	@echo ""
 
 setup:

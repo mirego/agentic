@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-# scripts/doctor.sh — Diagnostic de l'environnement de développement
-# Vérifie les prérequis et produit une sortie structurée lisible par
-# un humain et interprétable par un agent LLM.
+# scripts/doctor.sh - Development environment diagnostics
+# Checks the prerequisites and produces structured output readable by
+# a human and interpretable by an LLM agent.
 
 if [ -f .env ]; then
   set -a
@@ -33,54 +33,54 @@ print_check() {
 # ─── Check: GitHub CLI ───────────────────────
 
 check_github_cli() {
-  local context="Création de PR et gestion GitHub"
+  local context="PR creation and GitHub management"
   local fix="gh auth login"
 
   if ! command -v gh &>/dev/null; then
-    print_check "FAIL" "github_cli" "gh non trouvé" "$context" "brew install gh"
+    print_check "FAIL" "github_cli" "gh not found" "$context" "brew install gh"
     return
   fi
 
   if gh auth status &>/dev/null; then
-    print_check "OK" "github_cli" "GitHub CLI authentifié" "$context" "$fix"
+    print_check "OK" "github_cli" "GitHub CLI authenticated" "$context" "$fix"
   else
-    print_check "FAIL" "github_cli" "GitHub CLI non authentifié" "$context" "$fix"
+    print_check "FAIL" "github_cli" "GitHub CLI not authenticated" "$context" "$fix"
   fi
 }
 
-# ─── Ajouter les checks spécifiques au projet ici ──
+# ─── Add project-specific checks here ──
 
-# Exemples à adapter selon la stack :
+# Examples to adapt to the stack:
 #
 # check_database() {
-#   local context="Requis pour les tests d'intégration"
+#   local context="Required for integration tests"
 #   local fix="docker compose up -d"
 #   if pg_isready -h localhost -p ${DATABASE_PORT:-5432} &>/dev/null; then
-#     print_check "OK" "postgresql" "PostgreSQL accessible" "$context" "$fix"
+#     print_check "OK" "postgresql" "PostgreSQL reachable" "$context" "$fix"
 #   else
-#     print_check "FAIL" "postgresql" "PostgreSQL inaccessible" "$context" "$fix"
+#     print_check "FAIL" "postgresql" "PostgreSQL unreachable" "$context" "$fix"
 #   fi
 # }
 #
 # check_compilation() {
-#   local context="Le code doit compiler sans warnings"
+#   local context="Code must compile without warnings"
 #   local fix="mix compile --warnings-as-errors"
 #   if mix compile --warnings-as-errors &>/dev/null 2>&1; then
-#     print_check "OK" "compilation" "Compilation propre" "$context" "$fix"
+#     print_check "OK" "compilation" "Clean compilation" "$context" "$fix"
 #   else
-#     print_check "FAIL" "compilation" "Compilation avec erreurs ou warnings" "$context" "$fix"
+#     print_check "FAIL" "compilation" "Compilation with errors or warnings" "$context" "$fix"
 #   fi
 # }
 
 # ─── Main ────────────────────────────────────
 
 echo ""
-echo "Doctor — Diagnostic environnement"
+echo "Doctor - Environment diagnostics"
 echo "══════════════════════════════════════════════"
 echo ""
 
 check_github_cli
-# Appeler les checks additionnels ici :
+# Call the additional checks here:
 # check_database
 # check_compilation
 
